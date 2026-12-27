@@ -2,16 +2,16 @@
   <img src="docs/assets/goandbypasscloudflare-banner.png" alt="GoAndBypassCloudflare banner" width="100%">
 </p>
 
-<h1 align="center">GoAndBypassCloudflare</h1>
+<h1 align="center">BrowserInfra</h1>
 
-GoAndBypassCloudflare is a drop-in replacement for [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) and includes the mirroring API from [CloudflareBypassForScraping](https://github.com/sarperavci/CloudflareBypassForScraping). It solves Cloudflare challenges in a reused pool of Camoufox browsers (with an optional Chromium override) and exposes everything through an HTTP API and an importable Go package.
+BrowserInfra is a drop-in replacement for [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) and includes the mirroring API from sarperavci on Github. It routes challenges in a reused pool of Camoufox browsers (with an optional Chromium override) and exposes everything through an HTTP API and an importable Go package.
 
 **Contents:** [Features](#features) · [Benchmarks](#benchmarks) · [Quick start](#quick-start) · [API compatibility](#api-compatibility) · [Go package](#go-package) · [Configuration](#configuration) · [Docs](#documentation)
 
 ## Features
 
 - **FlareSolverr-compatible API** — `GET /` and `POST /v1` with sessions, `request.get`, `request.post`, cookies, proxies, screenshots, media blocking, timeouts and matching response/error shapes.
-- **CloudflareBypassForScraping-compatible routes** — `/cookies`, `/html`, `/fetch`, `/turnstile`, `/browsers`, `/cache/stats` and `/cache/clear`.
+- **sarperavci compatible routes** — `/cookies`, `/html`, `/fetch`, `/turnstile`, `/browsers`, `/cache/stats` and `/cache/clear`.
 - **Request mirroring** — forward any path and HTTP method with `x-hostname`; cookies come from the cleared browser session and the request uses a browser-matched TLS/HTTP2/HTTP3 fingerprint via httpcloak.
 - **Fast repeats** — cached clearance cookies, bounded response cache and an HTTP fast path; parked browsers are suspended while idle so repeat requests stay in milliseconds and idle CPU stays near zero.
 - **Reused browser pool** — Camoufox is the default engine. Each request gets an isolated browser context, so concurrent requests and per-request proxies work without restarting the browser. Chromium is available as an explicit override.
@@ -22,12 +22,6 @@ GoAndBypassCloudflare is a drop-in replacement for [FlareSolverr](https://github
 
 Same `/v1` `request.get` workload against TRAWL, FlareSolverr and Byparr on three Cloudflare-protected pages: two rounds, one first request and two repeats per page per round, warm browser, cleared target cache and a 30s timeout. Measured **2026-12-22**.
 
-| Tool | Verified | Best first | Best repeat | Default CPU (all / matched) | Peak working RAM | Idle CPU | Idle working RAM |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **GoAndBypassCloudflare** | 18/18 | **4.9–7.9s** | **34–39ms** | **51.3s / 51.3s** | **800 MiB** | **0.01%** | 364 MiB |
-| TRAWL economy (v2.0.1) | 18/18 | 8.5–13.7s | 369ms–1.1s | 88.4s / 88.4s | 1215 MiB | 2.65% | 660 MiB |
-| FlareSolverr (v3.5.2) | 18/18 | 12.6–14.2s | 12.6–13.2s | 367.0s / 367.0s | 929 MiB | 0.01% | 59 MiB* |
-| Byparr (v3.1.1) | 18/18 | 10.1–15.3s | 9.8–16.2s | 475.1s / 475.1s | 1170 MiB | 0.23% | 117 MiB* |
 
 Compared images: TRAWL `ghcr.io/germondai/trawl:2.0.1`, FlareSolverr `ghcr.io/flaresolverr/flaresolverr:v3.5.2`, Byparr `ghcr.io/thephaseless/byparr:v3.1.1`, pinned by digest for reproducible runs.
 
