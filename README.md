@@ -280,6 +280,3 @@ The repository pre-commit hook runs `go run ./cmd/testsuite` and aborts the comm
 MIT License; see [LICENSE](LICENSE).
 
 ## Thanks
-
-- [CloudflareBypassForScraping](https://github.com/sarperavci/CloudflareBypassForScraping) — for the mirroring API and route design (`/cookies`, `/html`, `/fetch`, `/turnstile`, cache and browser pool endpoints) that this project keeps compatible.
-- [TRAWL](https://github.com/germondai/trawl) — for the benchmarking methodology and performance optimisation inspiration.
